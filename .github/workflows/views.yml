@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Starts 10 Parallel Cloud Servers on 10 Different IPs
-        server_instance: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        # 5 Parallel Servers on 5 Distinct Cloud IPs
+        server_instance: [1, 2, 3, 4, 5]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
