@@ -1,0 +1,32 @@
+name: Run Views Bot Cloud
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: 'Paste Target Video Link'
+        required: true
+        default: ''
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+
+      - name: Execute Bot On Cloud
+        env:
+          TARGET_URL: ${{ github.event.inputs.video_url }}
+        run: |
+          python bot.py
