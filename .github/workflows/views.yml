@@ -9,8 +9,11 @@ on:
         default: ''
 
 jobs:
-  run-bot:
+  run-bot-matrix:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        server_instance: [1, 2] # Starts 2 Parallel Servers on 2 Different IPs
     steps:
       - name: Checkout Code
         uses: actions/checkout@v3
@@ -25,7 +28,7 @@ jobs:
           pip install playwright
           python -m playwright install chromium
 
-      - name: Execute Bot On Cloud
+      - name: Execute Bot On Cloud Instance
         env:
           TARGET_URL: ${{ github.event.inputs.video_url }}
         run: |
